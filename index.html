@@ -3,17 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Premsunk’s personal homepage and GitHub projects.">
-  <meta name="theme-color" content="#141118">
+  <meta name="description" content="Premsunk’s educational projects about assembly language, machine code, and byte-level computing.">
+  <meta name="theme-color" content="#13130f">
   <title>premsunk.io</title>
   <style>
     :root {
       color-scheme: dark;
-      --background: #141118;
-      --text: #f8eee5;
-      --muted: #c5b2be;
-      --accent: #ffc18f;
-      --line: #f0b4a329;
+      --background: #13130f;
+      --text: #f5efdf;
+      --muted: #c7bfaa;
+      --accent: #ffbc6b;
+      --line: #eebf7a2e;
+      --mono: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
     }
 
     * { box-sizing: border-box; }
@@ -49,7 +50,7 @@
       display: inline-flex;
       align-items: center;
       gap: .65rem;
-      font: 600 .9rem ui-monospace, monospace;
+      font: 600 .9rem var(--mono);
       letter-spacing: -.025em;
     }
 
@@ -59,7 +60,7 @@
       height: .65rem;
       border-radius: 50%;
       background: var(--accent);
-      box-shadow: 0 0 18px #ffc18f72;
+      box-shadow: 0 0 18px #ffbc6b72;
     }
 
     .profile-link {
@@ -75,17 +76,18 @@
       position: relative;
       isolation: isolate;
       display: grid;
-      grid-template-columns: 1.04fr 1fr;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.07fr);
       align-items: center;
+      gap: clamp(1.5rem, 4vw, 4rem);
       min-height: min(41rem, calc(100svh - 8rem));
       margin-block: 1rem 2rem;
-      padding: clamp(2rem, 6vw, 5.5rem);
+      padding: clamp(2rem, 5vw, 4.5rem);
       overflow: hidden;
       border: 1px solid var(--line);
       border-radius: 1.6rem;
       background:
-        radial-gradient(ellipse at 85% 49%, #48283e 0%, transparent 56%),
-        linear-gradient(130deg, #251b29, #1b1623 65%);
+        radial-gradient(ellipse at 82% 55%, #4a3520, transparent 61%),
+        linear-gradient(130deg, #25231a, #1b1b15 65%);
     }
 
     .hero::before {
@@ -94,9 +96,9 @@
       z-index: -1;
       inset: 0;
       background-image:
-        linear-gradient(#ffccbe0c 1px, transparent 1px),
-        linear-gradient(90deg, #ffccbe0c 1px, transparent 1px);
-      background-size: 44px 44px;
+        linear-gradient(#ffd59a10 1px, transparent 1px),
+        linear-gradient(90deg, #ffd59a10 1px, transparent 1px);
+      background-size: 32px 32px;
       mask-image: linear-gradient(90deg, transparent 18%, black);
     }
 
@@ -104,7 +106,7 @@
 
     h1 {
       margin: 0;
-      font: 400 clamp(3.6rem, 8vw, 7.7rem)/.94 Georgia, serif;
+      font: 400 clamp(3.6rem, 7.9vw, 7.25rem)/.94 Georgia, serif;
       letter-spacing: -.075em;
     }
 
@@ -131,85 +133,143 @@
       padding: .65rem 1.15rem;
       border-radius: 100px;
       background: var(--accent);
-      color: #2c1922;
+      color: #281a0d;
       font-size: .9rem;
       font-weight: 700;
       text-decoration: none;
       transition: background-color 160ms ease;
     }
 
-    .button:hover { background: #ffdab9; }
+    .button:hover { background: #ffdaab; }
 
-    .sky {
-      position: relative;
-      display: grid;
-      place-items: center;
-      width: min(100%, 31rem);
-      aspect-ratio: 1;
+    .monitor {
+      --phosphor: #ffc67f;
+      --screen-muted: #c9a77b;
+      --screen-line: #ffc67f36;
+      width: 100%;
+      max-width: 32rem;
       justify-self: center;
-      margin-left: 1rem;
+      margin: 0;
+      padding: clamp(.65rem, 1.5vw, 1.15rem);
+      border: 1px solid #8e7350;
+      border-radius: clamp(1rem, 2vw, 1.55rem);
+      background: linear-gradient(150deg, #584a36, #332b20 55%, #271f17);
+      box-shadow: inset 1px 1px #f7d69e38, inset -2px -2px #160f0b91, 0 22px 45px #0c09085c;
+      color: var(--phosphor);
+      font: clamp(.75rem, 1.38vw, .95rem)/1.5 var(--mono);
     }
 
-    .orbit {
-      position: absolute;
-      width: 108%;
-      height: 42%;
-      border: 1px solid #ffd6be75;
-      border-radius: 50%;
-      transform: rotate(-29deg);
-    }
-
-    .orbit::after {
-      content: "";
-      position: absolute;
-      inset: -.5rem .15rem;
-      border: 1px solid #ffd6be2e;
-      border-radius: inherit;
-    }
-
-    .planet {
-      position: relative;
-      width: 62%;
-      aspect-ratio: 1;
-      border-radius: 50%;
+    .screen {
+      padding: clamp(.75rem, 2.1vw, 1.7rem);
+      border: 1px solid #1c130c;
+      border-radius: .85rem;
       background:
-        radial-gradient(circle at 70% 73%, #250f29 0%, transparent 62%),
-        repeating-radial-gradient(ellipse at 13% 37%, #ffdc9e00 0 9px, #ffd1a227 11px, #ffdc9e00 16px 23px),
-        radial-gradient(circle at 34% 26%, #ffe7b8 1%, #ffad86 22%, #c36379 46%, #4d274e 78%);
-      box-shadow: inset 1px 1px 1px #ffe7bb, 0 0 70px #fb8c7938;
+        repeating-linear-gradient(0deg, #0002 0 1px, transparent 1px 4px),
+        radial-gradient(ellipse at 46% 35%, #302315, #1a140e 70%);
+      box-shadow: inset 0 0 1rem #080603dd, 0 0 0 1px #e8bb8040;
     }
 
-    .orbit-front {
-      clip-path: inset(50% -1rem -1rem);
-      border-color: #ffd6beb0;
+    .screen-title {
+      display: flex;
+      justify-content: space-between;
+      gap: .5rem;
+      margin: 0 0 1em;
+      padding-bottom: .75em;
+      border-bottom: 1px solid var(--screen-line);
+      font-weight: 600;
     }
 
-    .star {
-      position: absolute;
-      width: .27rem;
-      height: .27rem;
+    .architecture {
+      color: var(--screen-muted);
+      font-weight: 400;
+    }
+
+    .instructions {
+      width: 100%;
+      border-collapse: collapse;
+      white-space: nowrap;
+      text-align: left;
+    }
+
+    .instructions th {
+      color: var(--screen-muted);
+      font-weight: 400;
+    }
+
+    .instructions :is(th, td) { padding: .3em .7em .3em 0; }
+    .instructions :is(th, td):last-child { padding-right: 0; }
+    .instructions td:last-child { color: #ffe8c6; }
+    .monitor code { font: inherit; }
+
+    .register {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: .5em 1em;
+      margin: 1em 0 0;
+      padding-top: 1em;
+      border-top: 1px solid var(--screen-line);
+    }
+
+    .register dt {
+      color: var(--screen-muted);
+      font-size: .9em;
+    }
+
+    .register dd { margin: 0; }
+
+    .register .bits {
+      display: flex;
+      gap: .35em;
+      color: #ffe8c6;
+    }
+
+    .bits span {
+      padding: .15em .4em;
+      border: 1px solid var(--screen-line);
+      border-radius: 3px;
+      background: #ffc67f12;
+      letter-spacing: .12em;
+    }
+
+    .monitor-trim {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: .8rem;
+      padding-inline: .25rem;
+    }
+
+    .monitor-trim::before {
+      content: "";
+      width: 3.5rem;
+      height: .4rem;
+      border-radius: 2px;
+      background: repeating-linear-gradient(90deg, #1a140f 0 4px, #6d583d 4px 5px, transparent 5px 8px);
+    }
+
+    .monitor-trim::after {
+      content: "";
+      width: .42rem;
+      height: .42rem;
       border-radius: 50%;
-      background: #ffe3cb;
-      box-shadow: 0 0 12px 2px #ffbd8c76;
+      background: var(--phosphor);
+      box-shadow: 0 0 .5rem #ffbd7a9e;
     }
 
-    .star-one { top: 19%; left: 20%; }
-    .star-two { top: 19%; right: 15%; width: .17rem; height: .17rem; }
-    .star-three { bottom: 18%; right: 20%; }
-    .star-four { bottom: 25%; left: 10%; width: .17rem; height: .17rem; }
-
-    @media (max-width: 46rem) {
+    @media (max-width: 53rem) {
       .shell { width: calc(100% - 2rem); }
       .site-header { padding-block: 1.1rem; }
       .hero {
         grid-template-columns: 1fr;
         min-height: auto;
         margin-top: .4rem;
-        padding: 2.5rem clamp(1.25rem, 5vw, 3rem) 1rem;
+        padding: 2.5rem clamp(1rem, 5vw, 3rem) clamp(1.5rem, 5vw, 3rem);
       }
       h1 { font-size: clamp(3.25rem, 12vw, 5.5rem); }
       .intro p { margin-block: 1.25rem 1.4rem; }
-      .sky { width: min(90%, 22rem); margin: 0; }
+      .monitor { font-size: clamp(.75rem, 2.1vw, .95rem); }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -226,18 +286,54 @@
     <section class="hero" aria-labelledby="welcome">
       <div class="intro">
         <h1 id="welcome">Hi, I’m <span>Premsunk.</span></h1>
-        <p>Welcome to my corner of the web. You can find my code and public projects on GitHub.</p>
+        <p>I build educational projects about assembly language, machine code, and how computers represent data in bytes.</p>
         <a class="button" href="https://github.com/premsunk?tab=repositories">Browse repositories <span aria-hidden="true">↗</span></a>
       </div>
-      <div class="sky" aria-hidden="true">
-        <span class="star star-one"></span>
-        <span class="star star-two"></span>
-        <span class="star star-three"></span>
-        <span class="star star-four"></span>
-        <div class="orbit"></div>
-        <div class="planet"></div>
-        <div class="orbit orbit-front"></div>
-      </div>
+      <figure class="monitor" aria-labelledby="disassembly-title">
+        <div class="screen">
+          <div class="screen-title" id="disassembly-title">
+            <span>Disassembly</span>
+            <span class="architecture">x86-64</span>
+          </div>
+          <table class="instructions" aria-labelledby="disassembly-title">
+            <thead>
+              <tr>
+                <th scope="col">Offset</th>
+                <th scope="col">Bytes</th>
+                <th scope="col">Instruction</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>0000</code></td>
+                <td><code>B0 2A</code></td>
+                <td><code>mov al, 0x2A</code></td>
+              </tr>
+              <tr>
+                <td><code>0002</code></td>
+                <td><code>04 01</code></td>
+                <td><code>add al, 0x01</code></td>
+              </tr>
+              <tr>
+                <td><code>0004</code></td>
+                <td><code>C3</code></td>
+                <td><code>ret</code></td>
+              </tr>
+            </tbody>
+          </table>
+          <dl class="register">
+            <div>
+              <dt><code>AL</code> after <code>ADD</code></dt>
+              <dd><code>0x2B</code></dd>
+            </div>
+            <div>
+              <dt>Binary</dt>
+              <dd><code class="bits"><span>0010</span> <span>1011</span></code></dd>
+            </div>
+          </dl>
+        </div>
+        <div class="monitor-trim" aria-hidden="true"></div>
+      </figure>
     </section>
   </main>
 </body>
