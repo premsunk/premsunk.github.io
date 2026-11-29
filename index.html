@@ -3,10 +3,242 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Premsunk’s personal homepage and GitHub projects.">
+  <meta name="theme-color" content="#141118">
   <title>premsunk.io</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --background: #141118;
+      --text: #f8eee5;
+      --muted: #c5b2be;
+      --accent: #ffc18f;
+      --line: #f0b4a329;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--background);
+      color: var(--text);
+      font: 1rem/1.6 system-ui, sans-serif;
+    }
+
+    a { color: inherit; }
+
+    a:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 5px;
+    }
+
+    .shell {
+      width: min(100% - 3rem, 75rem);
+      margin-inline: auto;
+    }
+
+    .site-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-block: 1.5rem;
+    }
+
+    .wordmark {
+      display: inline-flex;
+      align-items: center;
+      gap: .65rem;
+      font: 600 .9rem ui-monospace, monospace;
+      letter-spacing: -.025em;
+    }
+
+    .wordmark::before {
+      content: "";
+      width: .65rem;
+      height: .65rem;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 18px #ffc18f72;
+    }
+
+    .profile-link {
+      color: var(--muted);
+      font-size: .9rem;
+      text-underline-offset: .3em;
+      text-decoration-color: transparent;
+    }
+
+    .profile-link:hover { color: var(--text); text-decoration-color: currentColor; }
+
+    .hero {
+      position: relative;
+      isolation: isolate;
+      display: grid;
+      grid-template-columns: 1.04fr 1fr;
+      align-items: center;
+      min-height: min(41rem, calc(100svh - 8rem));
+      margin-block: 1rem 2rem;
+      padding: clamp(2rem, 6vw, 5.5rem);
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 1.6rem;
+      background:
+        radial-gradient(ellipse at 85% 49%, #48283e 0%, transparent 56%),
+        linear-gradient(130deg, #251b29, #1b1623 65%);
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      background-image:
+        linear-gradient(#ffccbe0c 1px, transparent 1px),
+        linear-gradient(90deg, #ffccbe0c 1px, transparent 1px);
+      background-size: 44px 44px;
+      mask-image: linear-gradient(90deg, transparent 18%, black);
+    }
+
+    .intro { position: relative; z-index: 1; }
+
+    h1 {
+      margin: 0;
+      font: 400 clamp(3.6rem, 8vw, 7.7rem)/.94 Georgia, serif;
+      letter-spacing: -.075em;
+    }
+
+    h1 span {
+      display: block;
+      margin-top: .07em;
+      color: var(--accent);
+      font-style: italic;
+      padding-right: .12em;
+    }
+
+    .intro p {
+      max-width: 32ch;
+      margin: 1.7rem 0 2rem;
+      color: var(--muted);
+      font-size: clamp(1rem, 1.65vw, 1.15rem);
+    }
+
+    .button {
+      display: inline-flex;
+      min-height: 3rem;
+      align-items: center;
+      gap: 1rem;
+      padding: .65rem 1.15rem;
+      border-radius: 100px;
+      background: var(--accent);
+      color: #2c1922;
+      font-size: .9rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background-color 160ms ease;
+    }
+
+    .button:hover { background: #ffdab9; }
+
+    .sky {
+      position: relative;
+      display: grid;
+      place-items: center;
+      width: min(100%, 31rem);
+      aspect-ratio: 1;
+      justify-self: center;
+      margin-left: 1rem;
+    }
+
+    .orbit {
+      position: absolute;
+      width: 108%;
+      height: 42%;
+      border: 1px solid #ffd6be75;
+      border-radius: 50%;
+      transform: rotate(-29deg);
+    }
+
+    .orbit::after {
+      content: "";
+      position: absolute;
+      inset: -.5rem .15rem;
+      border: 1px solid #ffd6be2e;
+      border-radius: inherit;
+    }
+
+    .planet {
+      position: relative;
+      width: 62%;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 70% 73%, #250f29 0%, transparent 62%),
+        repeating-radial-gradient(ellipse at 13% 37%, #ffdc9e00 0 9px, #ffd1a227 11px, #ffdc9e00 16px 23px),
+        radial-gradient(circle at 34% 26%, #ffe7b8 1%, #ffad86 22%, #c36379 46%, #4d274e 78%);
+      box-shadow: inset 1px 1px 1px #ffe7bb, 0 0 70px #fb8c7938;
+    }
+
+    .orbit-front {
+      clip-path: inset(50% -1rem -1rem);
+      border-color: #ffd6beb0;
+    }
+
+    .star {
+      position: absolute;
+      width: .27rem;
+      height: .27rem;
+      border-radius: 50%;
+      background: #ffe3cb;
+      box-shadow: 0 0 12px 2px #ffbd8c76;
+    }
+
+    .star-one { top: 19%; left: 20%; }
+    .star-two { top: 19%; right: 15%; width: .17rem; height: .17rem; }
+    .star-three { bottom: 18%; right: 20%; }
+    .star-four { bottom: 25%; left: 10%; width: .17rem; height: .17rem; }
+
+    @media (max-width: 46rem) {
+      .shell { width: calc(100% - 2rem); }
+      .site-header { padding-block: 1.1rem; }
+      .hero {
+        grid-template-columns: 1fr;
+        min-height: auto;
+        margin-top: .4rem;
+        padding: 2.5rem clamp(1.25rem, 5vw, 3rem) 1rem;
+      }
+      h1 { font-size: clamp(3.25rem, 12vw, 5.5rem); }
+      .intro p { margin-block: 1.25rem 1.4rem; }
+      .sky { width: min(90%, 22rem); margin: 0; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .button { transition: none; }
+    }
+  </style>
 </head>
 <body>
-  <h1>Welcome to premsunk.io</h1>
-  <p>This is my personal website.</p>
+  <header class="shell site-header">
+    <div class="wordmark">premsunk.io</div>
+    <a class="profile-link" href="https://github.com/premsunk">GitHub profile <span aria-hidden="true">↗</span></a>
+  </header>
+  <main class="shell">
+    <section class="hero" aria-labelledby="welcome">
+      <div class="intro">
+        <h1 id="welcome">Hi, I’m <span>Premsunk.</span></h1>
+        <p>Welcome to my corner of the web. You can find my code and public projects on GitHub.</p>
+        <a class="button" href="https://github.com/premsunk?tab=repositories">Browse repositories <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="sky" aria-hidden="true">
+        <span class="star star-one"></span>
+        <span class="star star-two"></span>
+        <span class="star star-three"></span>
+        <span class="star star-four"></span>
+        <div class="orbit"></div>
+        <div class="planet"></div>
+        <div class="orbit orbit-front"></div>
+      </div>
+    </section>
+  </main>
 </body>
 </html>
