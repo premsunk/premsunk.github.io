@@ -179,58 +179,34 @@
       font-weight: 600;
     }
 
-    .architecture {
+    .bitmap-size {
       color: var(--screen-muted);
       font-weight: 400;
     }
 
-    .instructions {
-      width: 100%;
-      border-collapse: collapse;
-      white-space: nowrap;
-      text-align: left;
+    .bitmap {
+      display: grid;
+      grid-template-columns: repeat(8, minmax(0, 1fr));
+      gap: clamp(2px, .45vw, 5px);
+      max-width: 19rem;
+      margin-inline: auto;
     }
 
-    .instructions th {
-      color: var(--screen-muted);
-      font-weight: 400;
-    }
-
-    .instructions :is(th, td) { padding: .3em .7em .3em 0; }
-    .instructions :is(th, td):last-child { padding-right: 0; }
-    .instructions td:last-child { color: #ffe8c6; }
-    .monitor code { font: inherit; }
-
-    .register {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: .5em 1em;
-      margin: 1em 0 0;
-      padding-top: 1em;
-      border-top: 1px solid var(--screen-line);
-    }
-
-    .register dt {
-      color: var(--screen-muted);
-      font-size: .9em;
-    }
-
-    .register dd { margin: 0; }
-
-    .register .bits {
-      display: flex;
-      gap: .35em;
-      color: #ffe8c6;
-    }
-
-    .bits span {
-      padding: .15em .4em;
+    .bitmap > * {
+      display: grid;
+      place-items: center;
+      aspect-ratio: 1;
       border: 1px solid var(--screen-line);
       border-radius: 3px;
-      background: #ffc67f12;
-      letter-spacing: .12em;
+      background: #ffc67f0a;
+      color: var(--screen-muted);
+    }
+
+    .bitmap strong {
+      border-color: #ffe1b8;
+      background: var(--phosphor);
+      box-shadow: 0 0 .6rem #ffc67f40;
+      color: #281a0d;
     }
 
     .monitor-trim {
@@ -286,51 +262,25 @@
     <section class="hero" aria-labelledby="welcome">
       <div class="intro">
         <h1 id="welcome">Hi, I’m <span>Premsunk.</span></h1>
-        <p>I build educational projects about assembly language, machine code, and how computers represent data in bytes.</p>
+        <p>Deep dive into assembly language, machine code, and how computers represent data in bytes.</p>
         <a class="button" href="https://github.com/premsunk?tab=repositories">Browse repositories <span aria-hidden="true">↗</span></a>
       </div>
-      <figure class="monitor" aria-labelledby="disassembly-title">
+      <figure class="monitor" aria-labelledby="bitmap-title">
         <div class="screen">
-          <div class="screen-title" id="disassembly-title">
-            <span>Disassembly</span>
-            <span class="architecture">x86-64</span>
+          <div class="screen-title" id="bitmap-title">
+            <span>Binary bitmap</span>
+            <span class="bitmap-size">8 × 8</span>
           </div>
-          <table class="instructions" aria-labelledby="disassembly-title">
-            <thead>
-              <tr>
-                <th scope="col">Offset</th>
-                <th scope="col">Bytes</th>
-                <th scope="col">Instruction</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><code>0000</code></td>
-                <td><code>B0 2A</code></td>
-                <td><code>mov al, 0x2A</code></td>
-              </tr>
-              <tr>
-                <td><code>0002</code></td>
-                <td><code>04 01</code></td>
-                <td><code>add al, 0x01</code></td>
-              </tr>
-              <tr>
-                <td><code>0004</code></td>
-                <td><code>C3</code></td>
-                <td><code>ret</code></td>
-              </tr>
-            </tbody>
-          </table>
-          <dl class="register">
-            <div>
-              <dt><code>AL</code> after <code>ADD</code></dt>
-              <dd><code>0x2B</code></dd>
-            </div>
-            <div>
-              <dt>Binary</dt>
-              <dd><code class="bits"><span>0010</span> <span>1011</span></code></dd>
-            </div>
-          </dl>
+          <div class="bitmap" role="img" aria-label="An 8 by 8 bitmap. The highlighted ones form a letter P.">
+            <span>0</span> <span>0</span> <span>0</span> <span>0</span> <span>0</span> <span>0</span> <span>0</span> <span>0</span>
+            <span>0</span> <strong>1</strong> <strong>1</strong> <strong>1</strong> <strong>1</strong> <strong>1</strong> <span>0</span> <span>0</span>
+            <span>0</span> <strong>1</strong> <span>0</span> <span>0</span> <span>0</span> <span>0</span> <strong>1</strong> <span>0</span>
+            <span>0</span> <strong>1</strong> <span>0</span> <span>0</span> <span>0</span> <span>0</span> <strong>1</strong> <span>0</span>
+            <span>0</span> <strong>1</strong> <strong>1</strong> <strong>1</strong> <strong>1</strong> <strong>1</strong> <span>0</span> <span>0</span>
+            <span>0</span> <strong>1</strong> <span>0</span> <span>0</span> <span>0</span> <span>0</span> <span>0</span> <span>0</span>
+            <span>0</span> <strong>1</strong> <span>0</span> <span>0</span> <span>0</span> <span>0</span> <span>0</span> <span>0</span>
+            <span>0</span> <span>0</span> <span>0</span> <span>0</span> <span>0</span> <span>0</span> <span>0</span> <span>0</span>
+          </div>
         </div>
         <div class="monitor-trim" aria-hidden="true"></div>
       </figure>
