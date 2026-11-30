@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Deep dive on assembly language, machine code, and byte-level computing.">
+  <meta name="description" content="Deep dive into machine code, and byte-level computing.">
   <meta name="theme-color" content="#13130f">
   <title>premsunk.io</title>
   <style>
@@ -179,34 +179,57 @@
       font-weight: 600;
     }
 
-    .bitmap-size {
+    .screen-architecture {
       color: var(--screen-muted);
       font-weight: 400;
     }
 
-    .bitmap {
-      display: grid;
-      grid-template-columns: repeat(8, minmax(0, 1fr));
-      gap: clamp(2px, .45vw, 5px);
-      max-width: 19rem;
-      margin-inline: auto;
+    .disassembly {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      white-space: nowrap;
     }
 
-    .bitmap > * {
-      display: grid;
-      place-items: center;
-      aspect-ratio: 1;
-      border: 1px solid var(--screen-line);
-      border-radius: 3px;
-      background: #ffc67f0a;
+    .disassembly th,
+    .disassembly td {
+      padding: .7em 0;
+      border-bottom: 1px solid var(--screen-line);
+    }
+
+    .disassembly :is(th, td):not(:last-child) {
+      padding-right: .6em;
+    }
+
+    .disassembly th,
+    .disassembly td:first-child,
+    .disassembly .bytes {
       color: var(--screen-muted);
+      font-weight: 400;
     }
 
-    .bitmap strong {
-      border-color: #ffe1b8;
-      background: var(--phosphor);
-      box-shadow: 0 0 .6rem #ffc67f40;
-      color: #281a0d;
+    .disassembly code,
+    .screen-result code { font: inherit; }
+
+    .disassembly strong {
+      color: var(--phosphor);
+      text-shadow: 0 0 .6rem #ffc67f66;
+    }
+
+    .screen-result {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: .35em .65em;
+      margin: 1em 0 0;
+      padding: .65em .75em;
+      border-left: 2px solid var(--phosphor);
+      background: #ffc67f0e;
+    }
+
+    .screen-result span {
+      color: var(--screen-muted);
     }
 
     .monitor-trim {
@@ -265,22 +288,44 @@
         <p>Deep dive into assembly language, machine code, and how computers represent data in bytes.</p>
         <a class="button" href="https://github.com/premsunk?tab=repositories">Browse repositories <span aria-hidden="true">↗</span></a>
       </div>
-      <figure class="monitor" aria-labelledby="bitmap-title">
+      <figure class="monitor" aria-labelledby="machine-code-title">
         <div class="screen">
-          <div class="screen-title" id="bitmap-title">
-            <span>Binary bitmap</span>
-            <span class="bitmap-size">8 × 8</span>
+          <div class="screen-title" id="machine-code-title">
+            <span>Machine code</span>
+            <span class="screen-architecture">x86-64</span>
           </div>
-          <div class="bitmap" role="img" aria-label="An 8 by 8 bitmap. The highlighted ones form a letter P.">
-            <span>0</span> <span>0</span> <span>0</span> <span>0</span> <span>0</span> <span>0</span> <span>0</span> <span>0</span>
-            <span>0</span> <strong>1</strong> <strong>1</strong> <strong>1</strong> <strong>1</strong> <strong>1</strong> <span>0</span> <span>0</span>
-            <span>0</span> <strong>1</strong> <span>0</span> <span>0</span> <span>0</span> <span>0</span> <strong>1</strong> <span>0</span>
-            <span>0</span> <strong>1</strong> <span>0</span> <span>0</span> <span>0</span> <span>0</span> <strong>1</strong> <span>0</span>
-            <span>0</span> <strong>1</strong> <strong>1</strong> <strong>1</strong> <strong>1</strong> <strong>1</strong> <span>0</span> <span>0</span>
-            <span>0</span> <strong>1</strong> <span>0</span> <span>0</span> <span>0</span> <span>0</span> <span>0</span> <span>0</span>
-            <span>0</span> <strong>1</strong> <span>0</span> <span>0</span> <span>0</span> <span>0</span> <span>0</span> <span>0</span>
-            <span>0</span> <span>0</span> <span>0</span> <span>0</span> <span>0</span> <span>0</span> <span>0</span> <span>0</span>
-          </div>
+          <table class="disassembly">
+            <thead>
+              <tr>
+                <th scope="col">Offset</th>
+                <th scope="col">Bytes</th>
+                <th scope="col">Instruction</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>0000</code></td>
+                <td class="bytes"><code><strong>31</strong> C0</code></td>
+                <td><code>xor eax, eax</code></td>
+              </tr>
+              <tr>
+                <td><code>0002</code></td>
+                <td class="bytes"><code><strong>B0</strong> 15</code></td>
+                <td><code>mov al, 0x15</code></td>
+              </tr>
+              <tr>
+                <td><code>0004</code></td>
+                <td class="bytes"><code><strong>01</strong> C0</code></td>
+                <td><code>add eax, eax</code></td>
+              </tr>
+              <tr>
+                <td><code>0006</code></td>
+                <td class="bytes"><code><strong>C3</strong></code></td>
+                <td><code>ret</code></td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="screen-result"><span>Return value</span> <code>EAX = 0x2A (42)</code></p>
         </div>
         <div class="monitor-trim" aria-hidden="true"></div>
       </figure>
